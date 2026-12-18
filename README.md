@@ -114,17 +114,31 @@ The tests start their own in-memory MongoDB, so nothing else needs to be running
 
 ## Screenshots
 
-_Add screenshots of the app here._
+Main view: summary counts, the add form, search and filters, and applications with their statuses.
+
+![Job Application Tracker main view](screenshots/app.png)
 
 ## AI development experience (Code0)
 
-_How I used the Code0 VS Code extension during development. For each task: what I asked, how Code0 helped, what I checked myself, and the outcome._
+How I used the Code0 VS Code extension during development. For each task: what I asked, how Code0 helped, what I checked myself, and the outcome.
 
 | # | Task | How Code0 helped | What I verified myself | Outcome |
 |---|------|------------------|------------------------|---------|
-| 1 |      |                  |                        |         |
-| 2 |      |                  |                        |         |
-| 3 |      |                  |                        |         |
+| 1 | Check the app runs end to end | Found the project's config files, checked git status, started the server and client, and ran the tests and the build | Opened http://localhost:5173 and added, edited and changed the status of applications myself | App and API both running; 18 server tests passed; client build passed |
+| 2 | Find out how many applications the tracker can handle | Explained there is no app-level limit, but the whole list loads at once with no pagination | Checked `list` in `applicationController.js`: it returns every matching record with no limit | Practical for hundreds of records; listed "no pagination" under Known limitations |
+| 3 | Fix a bug I found while testing: typing "26" as the year saved dates in the year 0026 | Traced it to the date fields in the Mongoose model, added a year check (1000 or later) on the server and in the form, and added a test for the year-26 case | Entered year 26 in the form and saw it rejected; read the diff in Source Control; ran `npm test` myself | Bug fixed; 19 tests pass; client build passes |
+
+**Task 1: checking the app runs**
+
+![Code0 checking the app runs](screenshots/code0-run-check.png)
+
+**Task 2: asking about capacity**
+
+![Code0 answering how many applications the tracker can handle](screenshots/code0-capacity.png)
+
+**Task 3: fixing the year-0026 date bug**
+
+![Code0 fixing the date validation bug](screenshots/code0-date-fix.png)
 
 ## Known limitations
 
