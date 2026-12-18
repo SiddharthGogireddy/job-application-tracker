@@ -58,6 +58,15 @@ describe('POST /api/applications', () => {
     expect(res.body.details).toHaveProperty('followUpDate');
   });
 
+  it('rejects year 26 in date fields', async () => {
+    const res = await request(app)
+      .post('/api/applications')
+      .send({ ...sample, appliedDate: '0026-12-18', followUpDate: '0026-12-19' });
+    expect(res.status).toBe(400);
+    expect(res.body.details).toHaveProperty('appliedDate');
+    expect(res.body.details).toHaveProperty('followUpDate');
+  });
+
   it('ignores fields the client is not allowed to set', async () => {
     const res = await request(app).post('/api/applications').send({ ...sample, _id: 'hack', isAdmin: true });
     expect(res.status).toBe(201);

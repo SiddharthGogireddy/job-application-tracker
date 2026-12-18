@@ -32,6 +32,10 @@ function validate(f) {
   if (!f.company.trim()) errors.company = 'Company is required';
   if (!f.role.trim()) errors.role = 'Role is required';
   if (f.jobUrl && !/^https?:\/\/\S+$/i.test(f.jobUrl)) errors.jobUrl = 'Must start with http:// or https://';
+  for (const field of ['appliedDate', 'followUpDate']) {
+    if (f[field] && (!/^\d{4}-\d{2}-\d{2}$/.test(f[field]) || Number(f[field].slice(0, 4)) < 1000))
+      errors[field] = 'Year must be 1000 or later';
+  }
   if (f.appliedDate && f.followUpDate && f.followUpDate < f.appliedDate)
     errors.followUpDate = 'Follow-up cannot be before the applied date';
   if (f.notes.length > 1000) errors.notes = 'At most 1000 characters';

@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 
 const STATUSES = ['wishlist', 'applied', 'interview', 'offer', 'rejected'];
+const validDate = (value) => !value || value.getUTCFullYear() >= 1000;
+const dateMessage = 'Year must be 1000 or later';
 
 const applicationSchema = new mongoose.Schema(
   {
@@ -31,8 +33,8 @@ const applicationSchema = new mongoose.Schema(
         message: 'Job URL must start with http:// or https://',
       },
     },
-    appliedDate: { type: Date },
-    followUpDate: { type: Date },
+    appliedDate: { type: Date, validate: { validator: validDate, message: dateMessage } },
+    followUpDate: { type: Date, validate: { validator: validDate, message: dateMessage } },
     notes: { type: String, trim: true, maxlength: [1000, 'Notes must be at most 1000 characters'] },
   },
   { timestamps: true }
